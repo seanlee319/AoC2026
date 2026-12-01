@@ -1,21 +1,31 @@
 import sys
 from pathlib import Path
+from collections import Counter
+import math
 
-# python dayXX/solution.py         -> part 1 reads input1.txt,   part 2 reads input2.txt
-# python dayXX/solution.py example -> part 1 reads example1.txt, part 2 reads example2.txt
+# python dayXX/solution.py         -> reads input.txt
+# python dayXX/solution.py example -> reads example.txt
 name = sys.argv[1] if len(sys.argv) > 1 else "input"
+lines = (Path(__file__).parent / f"{name}.txt").read_text().rstrip("\n").splitlines()
 
-
-def read(part):
-    return (Path(__file__).parent / f"{name}{part}.txt").read_text().rstrip("\n")
+count = Counter(lines)
+#print(count)
 
 
 def part1():
-    lines = read(1).splitlines()
+    top3 = [int(count.most_common(3)[i][0]) for i in range(3)]
+
+    print("top 3 nums :", top3)
+    
+    return math.prod(top3)
 
 
 def part2():
-    lines = read(2).splitlines()
+    least3 = [int(count.most_common()[-i-1][0]) for i in range(3)]
+
+    print("least 3 nums:", least3)
+
+    return math.prod(least3)
 
 
 print("Part 1:", part1())
