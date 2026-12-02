@@ -5,7 +5,7 @@ import math
 
 # python dayXX/solution.py         -> reads input.txt
 # python dayXX/solution.py example -> reads example.txt
-name = sys.argv[1] if len(sys.argv) > 1 else "input"
+name = sys.argv[1] if len(sys.argv) > 1 else "example"
 lines = (Path(__file__).parent / f"{name}.txt").read_text().rstrip("\n").splitlines()
 
 count = Counter(lines)
