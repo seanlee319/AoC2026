@@ -73,6 +73,7 @@ def part2():
     nums = list(setDistinct)
 
     #I don't know how to get all the combinations, so do it in an infinite loop until the number stops increasing. Ctrl + C after a bit
+    #Of course I could have added a counter and stop the loop if the answer didn't change for a certain number, but that's extra code that could be avoided
     while True:
         for num in nums:
                 for input in inputs:
